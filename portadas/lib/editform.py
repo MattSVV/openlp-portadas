@@ -261,14 +261,16 @@ class CoverEditForm(QtWidgets.QDialog):
         self.icon_label.setText(t('PortadasPlugin.EditForm', 'Icon:'))
         self.upload_button.setText(t('PortadasPlugin.EditForm', 'Upload...'))
         self.upload_button.setToolTip(t('PortadasPlugin.EditForm', 'Use your own SVG or PNG file as the icon.'))
-        self.ai_label.setText(t('PortadasPlugin.EditForm', 'AI design (optional): describe the style you want'))
+        self.ai_label.setText(t('PortadasPlugin.EditForm',
+                                'AI design: the AI reads your title and verses and chooses a style'))
         self.hint_edit.setPlaceholderText(t('PortadasPlugin.EditForm',
-                                            'For example: warm colours, a stained-glass feel'))
+                                            'Style (optional), for example: warm colours, a stained-glass feel'))
         self.design_button.setText(t('PortadasPlugin.EditForm', 'Design with AI'))
-        self.design_button.setToolTip(t('PortadasPlugin.EditForm', 'Sends the cover text and your hint to the AI '
-                                        'provider you configured. The AI designs the look and writes no text, unless '
-                                        'you entered only Bible references: then it also suggests a title and '
-                                        'subtitle for you to review.'))
+        self.design_button.setToolTip(t('PortadasPlugin.EditForm', 'Leave the style empty and the AI '
+                                        'chooses one from your title and verses. Sends the cover text and your style '
+                                        'to the AI provider you configured. The AI designs the look and writes no '
+                                        'text, unless you entered only Bible references: then it also suggests a '
+                                        'title and subtitle for you to review.'))
         self.cancel_design_button.setText(t('PortadasPlugin.EditForm', 'Cancel design'))
         self.use_template_button.setText(t('PortadasPlugin.EditForm', 'Use the selected template instead'))
         self.save_button.setText(t('PortadasPlugin.EditForm', 'Save'))
