@@ -55,4 +55,4 @@
 
 ## Next step
 
-Owner tries **Design with AI** with an empty style in OpenLP and judges the new designs. Push and PR are the owner's decision.
+Owner tested in OpenLP (2026-12-06). Branch pushed via the personal SSH alias; PR #1 open: https://github.com/MattSVV/openlp-portadas/pull/1. Merge is the owner's decision.
