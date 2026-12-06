@@ -181,8 +181,8 @@ a visible window shows: dialogs, drag and drop, preview and live output.
   the preview follows.
 - [ ] **Upload an icon.** *Upload...* with a small PNG: it appears as "Uploaded" and the preview shows it. Try an SVG
   you drew; then a hostile SVG (one with a `<script>`): it is rejected with a message.
-- [ ] **AI design.** With a provider and key configured (*Settings > Configure OpenLP > Covers*), type a hint and
-  click *Design with AI*: the button greys out and *Cancel design* appears; the preview then redraws with a new look and
+- [ ] **AI design.** With a provider and key configured (*Settings > Configure OpenLP > Covers*), click *Design with AI* with the style box empty (the AI chooses from the title and verses), then again with a
+  style typed: the button greys out and *Cancel design* appears; the preview then redraws with a new look and
   the same text. Click *Cancel design* during a second request: it stops and the previous design stays. With no key,
   the status line says so and nothing is sent. Save a key for one server, change the address to another and click
   *Design with AI* or *Test connection*: both stop with a message naming the new host and asking for the key again. Pick a built-in template: the AI design is dropped.

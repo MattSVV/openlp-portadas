@@ -54,7 +54,8 @@ UI = {
         'A reference must be at most {count} characters.':
             'Una referencia admite como máximo {count} caracteres.',
         'A short subtitle': 'Un subtítulo breve',
-        'AI design (optional): describe the style you want': 'Diseño con IA (opcional): describa el estilo que desea',
+        'AI design: the AI reads your title and verses and chooses a style':
+            'Diseño con IA: la IA lee su título y sus versículos y elige un estilo',
         'AI design is not available (could not start the designer).':
             'El diseño con IA no está disponible (no se pudo iniciar el diseñador).',
         'AI design is not available in this setup.': 'El diseño con IA no está disponible en esta instalación.',
@@ -69,7 +70,8 @@ UI = {
         'Fix the marked fields to see the preview.': 'Corrija los campos marcados para ver la vista previa.',
         'For example: Efesios 6:11-12': 'Por ejemplo: Efesios 6:11-12',
         'For example: Santiago 4:7': 'Por ejemplo: Santiago 4:7',
-        'For example: warm colours, a stained-glass feel': 'Por ejemplo: colores cálidos, aire de vitral',
+        'Style (optional), for example: warm colours, a stained-glass feel':
+            'Estilo (opcional), por ejemplo: colores cálidos, aire de vitral',
         'Icon rejected': 'Icono rechazado',
         'Icon:': 'Icono:',
         'Icons (*.svg *.png)': 'Iconos (*.svg *.png)',
@@ -93,12 +95,13 @@ UI = {
         'Nothing was sent to the AI.': 'No se envió nada a la IA.',
         'Save': 'Guardar',
         'Send the cover text to the AI?': '¿Enviar el texto de la portada a la IA?',
-        'Sends the cover text and your hint to the AI provider you configured. The AI designs the look and writes no '
-        'text, unless you entered only Bible references: then it also suggests a title and subtitle for you to '
-        'review.':
-            'Envía el texto de la portada y su indicación al proveedor de IA que configuró. La IA diseña el aspecto y '
-            'no escribe texto, salvo que usted escriba solo referencias bíblicas: entonces también sugiere un título '
-            'y un subtítulo para que usted los revise.',
+        'Leave the style empty and the AI chooses one from your title and verses. Sends the cover text and your style '
+        'to the AI provider you configured. The AI designs the look and writes no text, unless you entered only Bible '
+        'references: then it also suggests a title and subtitle for you to review.':
+            'Si deja el estilo vacío, la IA elige uno a partir de su título y sus versículos. Envía el texto de la '
+            'portada y su estilo al proveedor de IA que configuró. La IA diseña el aspecto y no escribe texto, salvo '
+            'que usted escriba solo referencias bíblicas: entonces también sugiere un título y un subtítulo para que '
+            'usted los revise.',
         'The AI suggested the text: you can edit it.': 'La IA sugirió el texto: puede editarlo.',
         'The suggested text was not used because you typed text meanwhile.':
             'No se usó el texto sugerido porque usted escribió texto mientras tanto.',

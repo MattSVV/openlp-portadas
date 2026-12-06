@@ -129,8 +129,31 @@ def test_delimiters_and_control_characters_in_user_text_cannot_break_out():
 def test_the_hint_is_capped_and_an_empty_hint_is_allowed():
     long_prompt = build_user_prompt(cover(), 'x' * 5000)
     assert 'x' * (MAX_HINT_CHARS + 1) not in long_prompt and 'x' * MAX_HINT_CHARS in long_prompt
-    assert 'no preference' in build_user_prompt(cover(), '   ')
-    assert 'no preference' in build_user_prompt(cover(), None)
+    for empty in ('   ', None):
+        prompt = build_user_prompt(cover(), empty)
+        assert 'no preference' not in prompt
+        assert 'Choose the style yourself from the title and the themes of the Bible references' in prompt
+        assert 'ART DIRECTION' in prompt
+
+
+def test_a_typed_hint_is_passed_as_data_and_replaces_the_default_instruction():
+    prompt = build_user_prompt(cover(), 'warm colours')
+
+    assert '<<<STYLE_HINT\nwarm colours\nSTYLE_HINT>>>' in prompt
+    assert 'Choose the style yourself' not in prompt
+
+
+@pytest.mark.parametrize('suggest_text', [False, True])
+def test_the_system_prompt_carries_an_art_direction_brief(suggest_text):
+    prompt = build_system_prompt(suggest_text)
+
+    assert 'ART DIRECTION' in prompt
+    for idea in ('concept and mood', 'palette', 'accent', 'hierarchy', 'negative space', 'asymmetry', 'vignette',
+                 '4.5:1', 'clip-art', 'distinct', 'notes'):
+        assert idea in prompt
+    assert prompt.index('ART DIRECTION') < prompt.index('INPUT HANDLING')
+    brief = prompt[prompt.index('ART DIRECTION'):prompt.index('FORBIDDEN')]
+    assert len(brief.splitlines()) <= 40
 
 
 def test_build_request_pairs_the_two_prompts():

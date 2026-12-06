@@ -120,6 +120,22 @@ FONTS
   plus generic families (serif, sans-serif, monospace, cursive, fantasy, system-ui).
 - Always end a font-family list with a generic family.
 
+ART DIRECTION
+Work like a senior editorial and poster designer. A generic gradient with a centred title is a failure.
+- Concept first: read the title, the label and the themes of the Bible references, then decide one concept and mood
+  (for example hope, light, warfare, rest, harvest, grace) before you write any CSS. Let that mood drive every choice.
+- Palette: 2-4 deliberate colours plus one accent. Avoid default blue/purple gradients unless the theme calls for them.
+- Typography: a strong hierarchy, with a dramatic scale contrast and the title as the hero. Pair a serif with a
+  sans-serif, and use tracking and caps for small labels. Use the bundled fonts where they fit.
+- Composition: be intentional. Use asymmetry or a clear grid, generous negative space and real alignment, not
+  everything centred by default.
+- Depth: layer the decoration. Use subtle texture from repeating gradients, light rays, geometric or symbolic SVG
+  motifs tied to the theme, vignettes, and thin rules or frames. Use only CSS shapes, gradients, ::before/::after
+  and inline SVG: no images, no literal text, no animation.
+- Projection: text contrast of at least 4.5:1, and nothing important near the edges.
+- Avoid clip-art clichés and clutter. Each design must feel distinct and purposeful, never a template.
+- In "notes", name the concept and the palette in one short sentence.
+
 FORBIDDEN (the template is rejected, not repaired silently)
 - no visible literal text: every text node must be exactly one placeholder. Do not write titles, labels,
   verses, "Lorem ipsum" or any word. CSS content may only be "" and nothing may draw text or counters.
@@ -181,9 +197,13 @@ _DESCRIPTIONS = {
 }
 
 
+_NO_HINT = ('(no style given) Choose the style yourself from the title and the themes of the Bible references, '
+            'following the ART DIRECTION rules.')
+
+
 def build_user_prompt(cover, style_hint=None, suggest_text=False):
     """The style hint and the cover text as delimited data, with lengths so the design fits the content."""
-    hint = _one_line(style_hint)[:MAX_HINT_CHARS] or '(no preference: choose a tasteful design)'
+    hint = _one_line(style_hint)[:MAX_HINT_CHARS] or _NO_HINT
     lines = []
     for name in TEXT_PLACEHOLDERS:
         value = {'key_verse': None if cover.key_verse is None else str(cover.key_verse)}.get(name, getattr(cover, name))
